@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/space-grotesk/index.css";
+
+/* ------------------------------------------------------------------
+   LOOMPATH design tokens
+   Orange sampled from the official logo (#F15A32).
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #171717;
+  --color-ink-soft: #212121; /* logo black */
+  --color-paper: #ffffff;
+  --color-bone: #f4f2ee;
+  --color-orange: #f15a32;
+  --color-orange-deep: #d9441d;
+  --color-grey: #8b8b8b;
+  --color-grey-dark: #3a3a3a;
+  --color-line: rgba(255, 255, 255, 0.14);
+
+  --font-display: "Archivo Variable", "Arial Narrow", Impact, sans-serif;
+  --font-body: "DM Sans Variable", system-ui, sans-serif;
+  --font-label: "Space Grotesk Variable", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+/* ---------- Typography helpers ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+
+.display-wide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Film grain (subtle, adds the print / analogue feel) ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Reveal on scroll (only hidden when JS is ready) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.reveal-line > span {
+  display: block;
+}
+.js .reveal-line > span {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1.05s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js .is-visible .reveal-line > span,
+.js .reveal-line.is-visible > span {
+  transform: none;
+}
+
+/* ---------- Thread drawing (About section) ---------- */
+.js .thread {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js .is-visible .thread,
+.js .thread.is-visible {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js .reveal-line > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .thread {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
