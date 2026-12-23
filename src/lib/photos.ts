@@ -27,24 +27,24 @@ export type PhotoSlot = {
 
 export const PHOTOS = {
   hero: [
-    { id: "hero-1", src: null, alt: "Anggota LOOMPATH berlari bersama", hint: "Hero · lari bersama" },
-    { id: "hero-2", src: null, alt: "Momen candid anggota LOOMPATH", hint: "Hero · candid" },
-    { id: "hero-3", src: null, alt: "Sesi latihan bersama LOOMPATH", hint: "Hero · latihan" },
+    { id: "hero-1", src: "/assets/gallery/1ed94f2e-7d58-447e-9baa-99041b5a016f.jpg", alt: "Anggota LOOMPATH berlari bersama", hint: "Hero · lari bersama" },
+    { id: "hero-2", src: "/assets/gallery/8.png", alt: "Momen candid anggota LOOMPATH", hint: "Hero · candid" },
+    { id: "hero-3", src: "/assets/gallery/3e22ab5a-2afe-4bf2-8007-d5ba7a4628e8.JPG", alt: "Sesi latihan bersama LOOMPATH", hint: "Hero · latihan" },
   ],
-  about: { id: "about-1", src: null, alt: "Anggota LOOMPATH berkumpul sebelum latihan", hint: "Tentang · kumpul sebelum latihan" },
+  about: { id: "about-1", src: "/assets/gallery/7bca5805-b6bd-4698-9486-88994fdcfacd.JPG", alt: "Anggota LOOMPATH berkumpul sebelum latihan", hint: "Tentang · kumpul sebelum latihan" },
   activities: {
-    run: { id: "act-run", src: null, alt: "Komunitas berlari bersama", hint: "RUN" },
+    run: { id: "act-run", src: "/assets/gallery/7.png", alt: "Komunitas berlari bersama", hint: "RUN" },
     strength: { id: "act-strength", src: null, alt: "Sesi strength training bersama", hint: "STRENGTH" },
     ride: { id: "act-ride", src: null, alt: "Bersepeda bersama di jalur baru", hint: "RIDE" },
     swim: { id: "act-swim", src: null, alt: "Sesi berenang komunitas", hint: "SWIM" },
   },
   community: [
-    { id: "com-1", src: null, alt: "Latihan grup LOOMPATH", hint: "Group training" },
-    { id: "com-2", src: null, alt: "Community run LOOMPATH", hint: "Community runs" },
+    { id: "com-1", src: "/assets/gallery/2ad39d6b-c561-4b52-bc0d-b008d9c3a7a6.JPG", alt: "Latihan grup LOOMPATH", hint: "Group training" },
+    { id: "com-2", src: "/assets/gallery/IMG_0885.JPG", alt: "Community run LOOMPATH", hint: "Community runs" },
     { id: "com-3", src: null, alt: "Sesi strength LOOMPATH", hint: "Strength sessions" },
     { id: "com-4", src: null, alt: "Aktivitas bersepeda LOOMPATH", hint: "Cycling activities" },
     { id: "com-5", src: null, alt: "Sesi berenang LOOMPATH", hint: "Swimming sessions" },
-    { id: "com-6", src: null, alt: "Momen candid antaranggota", hint: "Candid moments" },
+    { id: "com-6", src: "/assets/gallery/5.png", alt: "Momen candid antaranggota", hint: "Candid moments" },
   ],
 } satisfies {
   hero: PhotoSlot[];
