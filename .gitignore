@@ -106,3 +106,7 @@ pnpm-debug.log*
 .cache/
 .temp/
 .tmp/
+.env
+.env.local
+backend/uploads/
+backend/.env

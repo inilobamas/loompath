@@ -25,7 +25,7 @@ export const SITE = {
 const clean = (v?: string) => (v && v.trim().length > 0 ? v.trim() : null);
 
 export const LINKS = {
-  instagram: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+  instagram: clean("http://instagram.com/loompath.id"),
   whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL),
   contact:
     clean(process.env.NEXT_PUBLIC_CONTACT_URL) ??

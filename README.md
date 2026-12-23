@@ -2,7 +2,7 @@
 
 Landing page publik untuk komunitas **LOOMPATH** · *Different Threads, One Journey.*
 
-Stack: Next.js (App Router) · TypeScript · Tailwind CSS v4 · Lucide icons. Tanpa database, tanpa auth, tanpa backend.
+Stack: Next.js (App Router) · TypeScript · Tailwind CSS v4 · Lucide icons. Backend member: Go + PostgreSQL (folder `backend/`).
 
 ## Jalankan lokal
 
@@ -69,3 +69,19 @@ src/
 ## Menuju member portal
 
 Landing publik dan portal member dipisah lewat route group `(public)` dan `(member)` dengan layout masing-masing. Rute yang direncanakan ada di `MEMBER_ROUTES` (`src/lib/site.ts`). Belum ada fitur member yang diimplementasikan.
+
+
+## Member registration + KYC + kartu member
+
+Alur: daftar -> verifikasi email -> lengkapi profil + foto -> ajukan -> admin menyetujui -> kartu member (nomor `LP-YY-NNNNNN` + QR).
+
+```bash
+createdb loompath
+cd backend && cp .env.example .env   # isi DATABASE_URL & JWT_SECRET, lalu export variabelnya
+go run ./cmd/seed-admin admin@loompath.id '<password-min-12-karakter>'
+go run ./cmd/api                      # :8080, migrasi otomatis
+# terminal lain
+npm run dev                           # /api/* di-proxy ke Go (API_URL, default http://localhost:8080)
+```
+
+Halaman: `/member/daftar`, `/member/masuk`, `/member`, `/member/profil`, `/member/kartu`, `/member/admin/kyc` (admin). Tanpa `SMTP_HOST`, tautan verifikasi email dicetak di log API. Test: `cd backend && go test ./...`.
